@@ -13,22 +13,7 @@ def build_cifar_loaders(config: dict[str, Any]) -> tuple[DataLoader, DataLoader,
     val_ratio = float(config.get("val_ratio", 0.1))
     image_size = int(config.get("image_size", 32))
 
-    mean, std = _stats(name)
-    train_transform = transforms.Compose(
-        [
-            transforms.RandomCrop(image_size, padding=4),
-            transforms.RandomHorizontalFlip(),
-            transforms.ToTensor(),
-            transforms.Normalize(mean, std),
-        ]
-    )
-    eval_transform = transforms.Compose(
-        [
-            transforms.Resize((image_size, image_size)),
-            transforms.ToTensor(),
-            transforms.Normalize(mean, std),
-        ]
-    )
+    train_transform, eval_transform = build_cifar_transforms(name, image_size)
 
     dataset_cls = datasets.CIFAR10 if name == "cifar10" else datasets.CIFAR100
     train_full = dataset_cls(root=data_dir, train=True, download=True, transform=train_transform)
@@ -60,10 +45,39 @@ def build_cifar_loaders(config: dict[str, Any]) -> tuple[DataLoader, DataLoader,
     return train_loader, val_loader, class_names
 
 
+def build_cifar_transforms(name: str, image_size: int) -> tuple[transforms.Compose, transforms.Compose]:
+    mean, std = _stats(name)
+    if image_size <= 40:
+        train_steps = [
+            transforms.RandomCrop(image_size, padding=4),
+            transforms.RandomHorizontalFlip(),
+        ]
+    else:
+        train_steps = [
+            transforms.Resize((image_size, image_size)),
+            transforms.RandomHorizontalFlip(),
+        ]
+
+    train_transform = transforms.Compose(
+        [
+            *train_steps,
+            transforms.ToTensor(),
+            transforms.Normalize(mean, std),
+        ]
+    )
+    eval_transform = transforms.Compose(
+        [
+            transforms.Resize((image_size, image_size)),
+            transforms.ToTensor(),
+            transforms.Normalize(mean, std),
+        ]
+    )
+    return train_transform, eval_transform
+
+
 def _stats(name: str) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
     if name == "cifar10":
         return (0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616)
     if name == "cifar100":
         return (0.5071, 0.4867, 0.4408), (0.2675, 0.2565, 0.2761)
     raise ValueError("dataset.name must be cifar10 or cifar100")
-
