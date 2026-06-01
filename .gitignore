@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Datasets and large files
+**/data/
+**/datasets/raw/
+**/outputs/checkpoints/
+**/checkpoints/
+**/runs/
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.tar.gz
+
+# System
+.DS_Store
