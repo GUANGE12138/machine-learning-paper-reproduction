@@ -16,6 +16,5 @@ def test_metrics_logger_writes_expected_csv_columns(tmp_path: Path):
     )
 
     text = (tmp_path / "metrics.csv").read_text(encoding="utf-8")
-    assert text.splitlines()[0] == "epoch,train_loss,val_loss,val_acc,best_acc,lr"
-    assert text.splitlines()[1] == "1,1.25,1.5,42.0,42.0,0.0003"
-
+    assert text.splitlines()[0] == "epoch,phase,train_loss,val_loss,val_acc,best_acc,lr"
+    assert text.splitlines()[1] == "1,train,1.25,1.5,42.0,42.0,0.0003"
