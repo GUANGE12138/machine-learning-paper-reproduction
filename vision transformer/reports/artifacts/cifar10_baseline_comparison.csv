@@ -1,0 +1,4 @@
+model,training,pretrained,best_val_acc,source
+SimpleCNN,from scratch,no,88.14,D:\MLProject_viT\runs\cifar10_simplecnn\metrics.csv
+ViT patch4,from scratch,no,77.46,D:\MLProject_viT\runs\cifar10_vit_patch4\metrics.csv
+ViT-Tiny,ImageNet transfer,yes,97.72,vision transformer/reports/artifacts/cifar10_timm_transfer_tiny_metrics.csv

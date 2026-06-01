@@ -22,6 +22,8 @@ The best checkpoint was produced at epoch 12 during the `finetune` phase. The fi
 
 The earlier from-scratch CIFAR-10 ViT patch-4 run reached 77.24% validation accuracy. With ImageNet-pretrained ViT transfer learning, the result improves to 97.72%.
 
+For poster plotting, the compact comparison table is available at `reports/artifacts/cifar10_baseline_comparison.csv`.
+
 This supports the extension conclusion that the weak result of the small-scale reproduction is mainly caused by the absence of large-scale pretraining, rather than only by implementation details.
 
 ## Checkpoint Handling
